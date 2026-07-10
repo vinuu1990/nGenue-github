@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>nGenue Help Center</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<script>
+    const elements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    });
+    elements.forEach(el => observer.observe(el));
+  </script>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <img src="./assets/images/ngenue_favicon.svg" alt="nGenue Logo" class="logo">
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="introduction/index.html">Docs</a>
+        <a href="faqs/index.html">FAQs</a>
+        <a href="contact/index.html">Contact</a>
+      </nav>
+      <button id="toggle-theme" class="theme-toggle">🌙</button>
+    </div>
+  </header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container hero-content">
+      <h1 id="typewriter">Enterprise Gas Marketing Excellence</h1>
+      <p>
+        Comprehensive documentation for nGenue, the leading enterprise platform for gas marketing management. 
+        Master pipeline operations, LDC management, contract optimization, and regulatory compliance.
+      </p>
+      <div class="hero-buttons">
+        <a href="introduction/index.html" class="btn primary">🚀 Get Started</a>
+        <a href="installation_guide/index.html" class="btn secondary">Installation Guide</a>
+      </div>
+    </div>
+  </section>
+
+<!-- Explore Documentation -->
+<section class="docs">
+    <div class="container">
+      <h2>Explore Documentation</h2>
+      <div class="grid three">
+        <a href="customer_management/index.html" class="card popular">
+          <span class="tag core">Core Module</span>
+          <h3>Customer Management</h3>
+          <p>Manage customer lifecycles: communications, renewals, self-service portals, and full-service care tools.</p>
+        </a>
+        <a href="billing/index.html" class="card">
+          <span class="tag core">Core Module</span>
+          <h3>Billing</h3>
+          <p>Automated billing and invoicing with advanced credit management and error-free collections.</p>
+        </a>
+        <a href="etrm/index.html" class="card popular">
+          <span class="tag advanced">Advanced</span>
+          <h3>ETRM</h3>
+          <p>Trading, risk, and real-time counterparty exposure tracking with integrated reporting.</p>
+        </a>
+        <a href="retail_market/index.html" class="card">
+          <span class="tag core">Core Module</span>
+          <h3>Retail</h3>
+          <p>LDC configuration, end-user enrollment, and facility management workflows simplified.</p>
+        </a>
+        <a href="edi/index.html" class="card">
+          <span class="tag advanced">Advanced</span>
+          <h3>EDI</h3>
+          <p>Support for 810, 814, 820, 867, 997 transactions with automated error handling.</p>
+        </a>
+        <a href="pq_engine/index.html" class="card">
+          <span class="tag advanced">Advanced</span>
+          <h3>PQE</h3>
+          <p>Prospect-to-customer lifecycle: pricing products, quotes, conversion, and billing integration.</p>
+        </a>
+        <a href="faqs/index.html" class="card">
+          <span class="tag quick">Quick Help</span>
+          <h3>FAQs</h3>
+          <p>Find answers to common questions and solve problems quickly with curated FAQs.</p>
+        </a>
+        <a href="glossary/index.html" class="card">
+          <span class="tag reference">Reference</span>
+          <h3>Glossary</h3>
+          <p>Understand key terms and concepts across the nGenue platform.</p>
+        </a>
+      </div>
+    </div>
+  </section>  
+
+<!-- Why nGenue -->
+<section class="why">
+    <div class="container">
+      <h2>Why nGenue?</h2>
+      <div class="grid three">
+        <div class="card fade-in">
+          <div class="icon">⚡</div>
+          <h3>Industry Expertise</h3>
+          <p>Built for natural gas businesses, nGenue provides workflows that reflect the realities of energy trading, retail operations, and compliance needs.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="icon">🔗</div>
+          <h3>Integrated Platform</h3>
+          <p>Manage retail, wholesale, billing, and ETRM in a unified system, eliminating silos and boosting efficiency.</p>
+        </div>
+        <div class="card fade-in">
+          <div class="icon">📈</div>
+          <h3>Scalable & Flexible</h3>
+          <p>Adapt nGenue to your business scale, whether you’re a local provider or a global player in natural gas markets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <h2>What Our Customers Say</h2>
+      <div class="grid two">
+        <blockquote>
+          <p>“nGenue has been the smoothest and most successful implementation we’ve ever had.”</p>
+          <footer>— Kelly Beaver, VP at UGI Energy Services</footer>
+        </blockquote>
+        <blockquote>
+          <p>“The configurability and industry focus of nGenue positions us to meet evolving customer needs.”</p>
+          <footer>— Adam Bell, Executive Director at Constellation</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+<!-- Events -->
+<section class="events">
+    <div class="container">
+      <h2>📅 Stay Ahead with nGenue Events</h2>
+      <p>Get the latest updates on releases, news, and community contributions.</p>
+      <a href="https://ngenue.com/blogevents/" class="btn secondary glow">View Events</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Documentation</h4>
+        <ul>
+          <li><a href="introduction/index.html">Introduction</a></li>
+          <li><a href="installation_guide/index.html">Installation Guide</a></li>
+          <li><a href="faqs/index.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://ngenue.com/about">About</a></li>
+          <li><a href="https://ngenue.com/careers">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://ngenue.com/blogevents/">Events</a></li>
+          <li><a href="https://github.com/ngenue">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">© 2025 nGenue. Built with ❤️ from nGenue.</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-theme');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggleBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+  </script>
+
+</body>
+</html>
