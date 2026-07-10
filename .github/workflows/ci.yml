@@ -1,0 +1,47 @@
+name: ci 
+on:
+  push:
+    branches:
+      - master 
+      - main
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.x
+      - uses: actions/cache@v2
+        with:
+          key: ${{ github.ref }}
+          path: .cache
+      - run: pip install mkdocs-material
+      - run: pip install mkdocs-glightbox
+      - run: pip install mkdocs_puml
+      - run: pip install mkdocs-include-markdown-plugin
+
+      - name: Check if this is a Pull Request
+        id: check_pr
+        run: echo "IS_PR=${{ github.event_name == 'pull_request' }}" >> $GITHUB_ENV
+
+      - name: Deploy Production (Main Site)
+        if: env.IS_PR == 'false'
+        run: mkdocs gh-deploy --force
+
+      - name: Deploy Staging Preview (for PR)
+        if: env.IS_PR == 'true'
+        run: |
+          mkdocs build --site-dir site
+          mkdocs gh-deploy --force --remote-branch gh-pages --message "Deploying PR Preview"
+      
+      - name: Post Staging URL to PR
+        if: env.IS_PR == 'true'
+        uses: mshick/add-pr-comment@v2
+        with:
+          message: "🚀 **Staging Preview Available:** [View Docs](https://bitbucket.org/ngenue/documentation/src/main/pr-preview-${{ github.event.pull_request.number }}/)"
+
+
+      # - run: mkdocs gh-deploy --force

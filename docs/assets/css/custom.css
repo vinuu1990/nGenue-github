@@ -1,0 +1,832 @@
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. BRAND VARIABLES
+   ========================================================================== */
+:root {
+  /* nGenue Brand Palette */
+  --ngenue-navy: #0a192f;
+  --ngenue-navy-light: #112240;
+  --ngenue-turquoise: #00c2ce;
+  --ngenue-white: #e6f1ff;
+  --ngenue-slate: #8892b0;
+  
+  /* Font Settings */
+  --md-text-font: 'Inter', sans-serif;
+  --md-code-font: 'Roboto Mono', monospace;
+}
+
+/* --- Light Mode Scheme --- */
+:root, [data-md-color-scheme="default"] {
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: #2d3436;
+  
+  /* Primary color is used for buttons/accents, NOT header background in this custom theme */
+  --md-primary-fg-color: #0a192f; 
+  --md-primary-bg-color: #ffffff; 
+  
+  --md-typeset-a-color: #0077b6;   
+  --md-accent-fg-color: #00c2ce;   
+  
+  --pg-light-border: #eaecf0;
+  --card-bg-color: #ffffff;
+
+  --section-alt-bg: #f8f9fa;
+}
+
+/* --- Dark Mode Scheme (nGenue Navy) --- */
+:root, [data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0a192f; 
+  --md-default-fg-color: #d1d5db; 
+  
+  --md-primary-fg-color: #0a192f; 
+  --md-primary-bg-color: #112240; 
+  
+  --md-typeset-a-color: #00c2ce;  
+  --md-accent-fg-color: #00c2ce;
+  
+  --pg-light-border: #233554;
+  --card-bg-color: #112240;
+
+  --section-alt-bg: #0a192f;
+}
+
+/* ==========================================================================
+   2. GLOBAL LAYOUT OVERRIDES (Full Width)
+   ========================================================================== */
+.md-grid { max-width: 100% !important; padding: 0 5%; }
+.md-main__inner { max-width: 100% !important; margin-top: 0 !important; }
+
+
+/* ==========================================================================
+   2. HEADER & NAVIGATION (Fixing Visibility)
+   ========================================================================== */
+
+/* 2.1 Glassmorphism Background */
+.md-header, .md-tabs {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--pg-light-border);
+    box-shadow: none !important;
+}
+
+[data-md-color-scheme="slate"] .md-header, 
+[data-md-color-scheme="slate"] .md-tabs {
+    background-color: rgba(10, 25, 47, 0.9) !important;
+    border-bottom: 1px solid #233554;
+}
+
+/* 2.2 Force Text/Icon Colors in Header to be Visible */
+
+/* Light Mode: Header text must be NAVY to see it on White */
+[data-md-color-scheme="default"] .md-header__button, 
+[data-md-color-scheme="default"] .md-header__title,
+[data-md-color-scheme="default"] .md-tabs__link {
+    color: var(--ngenue-navy) !important;
+}
+
+/* Dark Mode: Header text must be WHITE to see it on Navy */
+[data-md-color-scheme="slate"] .md-header__button, 
+[data-md-color-scheme="slate"] .md-header__title,
+[data-md-color-scheme="slate"] .md-tabs__link {
+    color: #ffffff !important;
+}
+
+/* Hover states for tabs */
+.md-tabs__link:hover, .md-tabs__link--active {
+    color: var(--ngenue-turquoise) !important;
+    opacity: 1;
+}
+
+/* 2.3 Search Bar Visibility */
+.md-search__form {
+    border-radius: 4px;
+}
+
+/* Light Mode Search: Light Grey BG + Navy Text + Border */
+[data-md-color-scheme="default"] .md-search__form {
+    background-color: #f1f3f5 !important;
+    border: 1px solid #d1d5db;
+}
+[data-md-color-scheme="default"] .md-search__input::placeholder {
+    color: #666;
+}
+
+/* Dark Mode Search: Lighter Navy BG + White Text */
+[data-md-color-scheme="slate"] .md-search__form {
+    background-color: rgba(255,255,255,0.1) !important;
+    border: 1px solid #233554;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY (Smaller Sizes)
+   ========================================================================== */
+
+/* 3.1 Paragraphs - Make them smaller */
+.md-typeset {
+    font-size: 15px; /* Reduced from default */
+    line-height: 1.5;
+}
+
+.md-typeset p {
+    margin-bottom: 0.85rem;
+    font-size: 15px; /* Specific control for paragraphs */
+    color: var(--md-default-fg-color);
+}
+
+/* 3.2 Headings - Significantly reduced and consistent */
+.md-typeset h1 {
+    font-size: 1.6rem; 
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--md-default-fg-color);
+    margin-bottom: 0.6rem;
+}
+
+.md-typeset h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--md-default-fg-color);
+}
+
+.md-typeset h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.md-typeset h4 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+.md-typeset h5, .md-typeset h6 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ngenue-slate);
+    margin-top: 1rem;
+}
+
+/* Link Colors */
+.md-typeset a {
+    color: var(--md-typeset-a-color);
+    transition: color 0.2s;
+    text-decoration: underline;
+}
+.md-typeset a:hover {
+    color: var(--md-accent-fg-color);
+}
+
+/* ==========================================================================
+   4. BUTTONS & UI ELEMENTS
+   ========================================================================== */
+
+/* Primary Buttons (Pill Shape) */
+.md-typeset .md-button--primary {
+    background-color: var(--ngenue-turquoise) !important;
+    color: #ffffff !important;
+    border: none;
+    font-weight: 600;
+    border-radius: 50px; 
+    padding: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+}
+
+.md-typeset .md-button--primary:hover {
+    background-color: #009aa3 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 194, 206, 0.3);
+}
+
+/* Default Buttons */
+.md-typeset .md-button {
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   5. CARDS & LAYOUTS
+   ========================================================================== */
+
+/* Cards */
+.md-typeset .grid.cards > :is(ul, ol) > li, 
+.md-typeset .grid > .card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--pg-light-border);
+    border-radius: 8px; /* Slightly tighter corner radius */
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li:hover, 
+.md-typeset .grid > .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ngenue-turquoise);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Testimonial specific */
+.testimonial {
+    padding: 1.5rem;
+    border: 1px solid var(--pg-light-border);
+    border-radius: 8px;
+    background-color: var(--card-bg-color);
+    font-size: 0.9rem;
+}
+
+.testimonial .author {
+    color: var(--ngenue-turquoise);
+    font-weight: 700;
+    margin-top: 0.8rem;
+    display: block;
+    font-size: 0.85rem;
+}
+
+
+/* Hero Badge Styling */
+.hero-badge {
+    background: rgba(0, 194, 206, 0.15); 
+    color: #00c2ce; 
+    padding: 4px 12px; 
+    border-radius: 20px; 
+    font-size: 0.7rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    margin-bottom: 1rem; 
+    display: inline-block;
+}
+
+/* Hero Subtitle Styling */
+.hero-subtitle {
+    font-size: 0.95rem !important;
+    color: #a8b2d1 !important;
+    max-width: 700px;
+    margin: 0 auto 1.5rem !important;
+}
+
+/* Popular Links Styling */
+.hero-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.links-label {
+    font-size: 0.8rem;
+    color: #8892b0;
+    font-weight: 500;
+}
+
+.hero-link-item {
+    font-size: 0.8rem;
+    color: #00c2ce !important;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 194, 206, 0.3);
+    transition: all 0.2s ease;
+}
+
+.hero-link-item:hover {
+    background: rgba(0, 194, 206, 0.1);
+    border-color: #00c2ce;
+    transform: translateY(-1px);
+}
+
+/* Light mode specific adjustment for hero links */
+[data-md-color-scheme="default"] .hero-link-item {
+    background: rgba(10, 25, 47, 0.05);
+    /* color: #0a192f !important; */
+    border-color: #d1d5db;
+}
+
+[data-md-color-scheme="default"] .hero-link-item:hover {
+    border-color: #00c2ce;
+    color: #00c2ce !important;
+}
+
+
+/* --- FULL WIDTH OVERRIDES --- */
+    
+    /* Remove width restrictions on the Material layout grid */
+    .md-grid {
+      max-width: 100% !important;
+      padding-left: 2rem;  /* Add a little breathing room on the edges */
+      padding-right: 2rem;
+    }
+
+    /* Remove margins from the main content container */
+    .md-main__inner {
+      max-width: 100% !important;
+      margin-top: 0 !important;
+    }
+
+    /* Update your custom grids to fill the 100% width */
+    .topic-grid, 
+    .article-list, 
+    .testimonial-grid {
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    .action-grid {
+      max-width: 1200px; /* Optional: Keep the action buttons centered for readability */
+      margin: 0 auto;
+    }
+
+    /* Adjust the hero padding if needed for full width */
+    .mdx-hero {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    /* For very large screens, you might want to increase the grid columns */
+    @media screen and (min-width: 1600px) {
+        .topic-grid {
+            grid-template-columns: repeat(5, 1fr); /* 5 columns on ultrawide */
+        }
+        .article-list {
+            grid-template-columns: repeat(4, 1fr); /* 4 columns on ultrawide */
+        }
+    }
+
+
+    /* Style for the new Header/Subtitle */
+    .category-header {
+        text-align: left;
+        margin-bottom: 1.7rem;
+        max-width: 100% !important;
+        /* margin-left: auto; */
+        /* margin-right: auto; */
+    }
+
+    .category-header h2 {
+        font-size: 23px !important;
+        font-weight: 500;
+        color: var(--md-default-fg-color);
+        margin-bottom: -0.3rem;
+        letter-spacing: -0.5px;
+    }
+
+    .category-header p {
+        font-size: 16px;
+        color: #667085;
+        padding-bottom: 24px;
+    }
+
+    [data-md-color-scheme="slate"] .category-header p {
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+   5. Code Layout
+   ========================================================================== */
+
+   .md-typeset code 
+   {
+    background-color: var(--md-code-bg-color);
+    border-radius: .1rem;
+    /* webkit-box-decoration-break: clone; */
+    box-decoration-break: clone;
+    font-size: .85em;
+    padding: 0 .2941176471em;
+    word-break: break-word;
+    border: .1rem solid #0000001a;
+    font-weight: 500;
+    }
+
+    /* Ensure sections utilize the full width defined in previous steps */
+    .advantage-section .md-grid, 
+    .capabilities-section .md-grid,
+    .category-section .md-grid {
+        max-width: 100% !important;
+        padding: 0 5%; /* 5% padding gives a "full but clean" look on ultrawide */
+    }
+
+    /* Light/Dark Mode consistency for new components */
+    [data-md-color-scheme="default"] .advantage-item h3 { color: #0a192f; }
+    [data-md-color-scheme="slate"] .advantage-item h3 { color: #ffffff; }
+
+    [data-md-color-scheme="default"] .cap-card li { color: #4b5563; }
+    [data-md-color-scheme="slate"] .cap-card li { color: #d1d5db; }
+
+
+    /* --- CATEGORY GRID SECTION --- */
+    .category-section {
+      padding: 2rem 1rem;
+      background-color: #ffffff; /* Light background for contrast */
+    }
+
+    [data-md-color-scheme="slate"] .category-section {
+        background-color: var(--md-default-bg-color);
+    }
+
+    
+    .category-group { 
+        margin-bottom: 4rem; 
+    }
+
+    .category-group-header { 
+        display: flex; 
+        align-items: center; 
+        gap: 15px; 
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid var(--pg-light-border);
+        padding-bottom: 10px;
+    }
+
+    .category-group-header h2 { 
+        font-size: 1.4rem !important; 
+        font-weight: 700; margin: 0 !important; 
+        color: var(--ngenue-turquoise); }
+
+    .topic-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      /* Changed from minmax(350px, 1fr) to minmax(250px, 1fr) and fixed to 4 columns on large screens */
+      grid-template-columns: repeat(4, 1fr); 
+      gap: 20px; /* Slightly reduced gap to save horizontal space */
+    }
+
+    /* Responsive breaks for 4-column layout */
+    @media screen and (max-width: 1200px) {
+        .topic-grid {
+            grid-template-columns: repeat(3, 1fr); /* 3 cols on small desktops */
+        }
+    }
+    @media screen and (max-width: 900px) {
+        .topic-grid {
+            grid-template-columns: repeat(2, 1fr); /* 2 cols on tablets */
+        }
+    }
+    @media screen and (max-width: 600px) {
+        .topic-grid {
+            grid-template-columns: 1fr; /* 1 col on mobile */
+        }
+    }
+
+    /* --- CARD DESIGN (Matching Reference Image) --- */
+    .topic-card {
+      background: var(--card-bg-color);
+      border: 1px solid #eaecf0;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      text-decoration: none !important;
+      color: var(--md-default-fg-color);
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+      position: relative;
+      height: 100%;
+    }
+
+    [data-md-color-scheme="slate"] .topic-card {
+        background: #1e293b; /* Dark slate */
+        border-color: #334155;
+        color: #e2e8f0;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      border-color: #00c2ce;
+    }
+
+    /* Card Header: Icon + Title + Badge */
+    .card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+        position: relative;
+    }
+
+    .card-icon {
+        font-size: 1.1rem;
+        margin-right: 12px;
+        line-height: 1;
+    }
+
+    .topic-card h3 {
+        margin: 0;
+        font-size: 1.0rem;
+        font-weight: 700;
+        color: #101828;
+    }
+
+    [data-md-color-scheme="slate"] .topic-card h3 {
+        color: #f1f5f9;
+    }
+
+    /* Popular Badge (Top Right) */
+    .badge-popular {
+        background-color: #007bff; /* Bright Blue */
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 6px;
+        /* position: absolute; */
+        right: 0;
+        top: 0;
+    }
+
+    /* Description Text */
+    .topic-card p {
+        font-size: 0.8rem;
+        color: #667085;
+        line-height: 1.6;
+        margin: 0 0 24px 0;
+        flex-grow: 1; /* Pushes tags to bottom */
+    }
+
+    [data-md-color-scheme="slate"] .topic-card p {
+        color: #94a3b8;
+    }
+
+    /* --- TAGS (Bottom) --- */
+    .card-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .tag {
+        font-size: 0.6rem;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Tag Colors (Pastels matching image) */
+    .tag-blue { background-color: #eff8ff; color: #175cd3; }
+    .tag-green { background-color: #ecfdf3; color: #027a48; }
+    .tag-yellow { background-color: #fffaeb; color: #b54708; }
+    .tag-purple { background-color: #f9f5ff; color: #6941c6; }
+    .tag-grey { background-color: #f2f4f7; color: #344054; }
+
+    /* Dark Mode Tags Overrides */
+    [data-md-color-scheme="slate"] .tag-blue { background-color: rgba(23, 92, 211, 0.2); color: #84adff; }
+    [data-md-color-scheme="slate"] .tag-green { background-color: rgba(2, 122, 72, 0.2); color: #6ce9a6; }
+    [data-md-color-scheme="slate"] .tag-yellow { background-color: rgba(181, 71, 8, 0.2); color: #fec84b; }
+    [data-md-color-scheme="slate"] .tag-purple { background-color: rgba(105, 65, 198, 0.2); color: #d6bbfb; }
+    [data-md-color-scheme="slate"] .tag-grey { background-color: rgba(52, 64, 84, 0.4); color: #94a3b8; }
+
+    /* --- TYPEWRITER SECTION --- */
+    .typewriter-container {
+      background: #ffffff;
+      padding: 1rem 0rem;
+      text-align: center;
+      border-top: 1px solid #eaecf0;
+    }
+    [data-md-color-scheme="slate"] .typewriter-container { background: #0a192f; border-color: #233554; }
+
+    .typewriter-container h2 {
+      font-size: 1.6rem !important;
+      font-weight: 800;
+      color: var(--md-default-fg-color);
+    }
+    #typewriter-text {
+      color: #ffffff;
+      border-right: 3px solid #00c2ce;
+      padding-right: 5px;
+      white-space: nowrap;
+    }
+
+    /* --- POPULAR ARTICLES SECTION --- */
+    .popular-section {
+      padding: 4rem 1rem;
+      background: #f8f9fa;
+    }
+    [data-md-color-scheme="slate"] .popular-section { background: #112240; }
+
+    .article-list {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .article-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      background: white;
+      border: 1px solid #eaecf0;
+      border-radius: 8px;
+      text-decoration: none !important;
+      color: var(--md-default-fg-color);
+      transition: all 0.2s;
+    }
+    [data-md-color-scheme="slate"] .article-item { background: #1e293b; border-color: #334155; }
+    .article-item:hover { border-color: #00c2ce; transform: translateY(-2px); }
+    .article-item span { font-size: 0.85rem; font-weight: 500; }
+    .article-icon { color: #00c2ce; }
+
+    /* --- TESTIMONIALS --- */
+    .testimonials-section {
+      padding: 3rem 1rem;
+      text-align: center;
+      background: #ffffff;
+    }
+    [data-md-color-scheme="slate"] .testimonials-section { background: #0a192f; }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 3rem auto 0;
+    }
+    .testimonial-item {
+      padding: 20px;
+      text-align: left;
+      border-left: 3px solid #00c2ce;
+      background: #fcfcfd;
+    }
+    [data-md-color-scheme="slate"] .testimonial-item { background: #112240; }
+    .testimonial-item p { font-style: italic; font-size: 0.85rem !important; margin-bottom: 1rem; }
+    .testimonial-author { font-size: 0.75rem !important; font-weight: 700; color: #00c2ce; display: block; }
+    .testimonial-company { font-size: 0.7rem !important; color: var(--ngenue-slate); }
+
+    /* --- FINAL ACTION SECTION (Support & Demo) --- */
+    .action-section {
+      padding: 5rem 1rem;
+      background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+      color: white;
+      text-align: center;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .action-card {
+      padding: 30px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0,194,206,0.2);
+      border-radius: 12px;
+    }
+    .action-card h3 { color: white !important; font-size: 1.2rem !important; margin-bottom: 10px; }
+    .action-card p { color: #a8b2d1 !important; font-size: 0.85rem !important; margin-bottom: 20px; }
+
+    /* --- INTEGRATIONS / LOGO CLOUD --- */
+    .logos-section {
+      padding: 2rem 1rem;
+      background: #f8f9fa;
+      text-align: center;
+    }
+    [data-md-color-scheme="slate"] .logos-section { background: #0a192f; }
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      opacity: 0.6;
+      filter: grayscale(1);
+    }
+    .logo-container span { font-weight: 800; font-size: 1.2rem; color: #667085; }
+
+    /* --- NEW SECTIONS STYLING --- */
+    
+    /* --- ADVANTAGE SECTION --- */
+    .advantage-section {
+      padding: 6rem 1rem;
+      background: var(--md-default-bg-color);
+      text-align: center;
+    }
+    [data-md-color-scheme="slate"] .advantage-section { background: #0a192f; }
+
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 4rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .advantage-card {
+        padding: 40px;
+        border-radius: 20px;
+        background: #f8f9fa;
+        transition: all 0.3s;
+        border: 1px solid transparent;
+    }
+    [data-md-color-scheme="slate"] .advantage-card { background: #112240; }
+
+    .advantage-card:hover {
+        background: #ffffff;
+        border-color: #00c2ce;
+        box-shadow: 0 10px 30px rgba(0, 194, 206, 0.1);
+    }
+
+    .advantage-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(0, 194, 206, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 1.5rem;
+    }
+
+    .advantage-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 4rem auto 0;
+    flex-wrap: wrap;
+    }
+
+    .advantage-item {
+        flex: 1;
+        min-width: 300px;
+        padding: 30px;
+        background: var(--section-alt-bg);
+        border-radius: 16px;
+        text-align: left;
+        border-top: 4px solid var(--ngenue-turquoise);
+    }
+
+    .advantage-item h3 { margin-top: 1rem; font-size: 1.2rem; }
+    .advantage-item p { font-size: 0.8rem; color: #667085 }
+
+
+    /* Responsive Adjustments */
+    @media screen and (max-width: 1100px) { .topic-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media screen and (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+
+
+    /* --- HERO SECTION --- */
+    .mdx-hero {
+      background: radial-gradient(circle at center, #112240 0%, #0a192f 100%);
+      color: white;
+      text-align: center;
+      padding: 5rem 1rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .mdx-hero h1 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: white;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    
+    .mdx-hero h1 span { 
+      color: #00c2ce; /* nGenue Turquoise */
+    }
+    
+    .mdx-hero p {
+        color: #a8b2d1;
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.6;
+    }
+    
+    /* Search Box styling */
+    .search-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .search-wrapper input {
+        width: 100%;
+        padding: 16px 24px;
+        border-radius: 50px;
+        border: 2px solid transparent;
+        font-size: 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    
+    .search-wrapper input:focus {
+        border-color: #00c2ce;
+        box-shadow: 0 0 0 4px rgba(0, 194, 206, 0.2);
+    }

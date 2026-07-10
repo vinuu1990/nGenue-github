@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+
+{% block tabs %}
+  {{ super() }}
+
+  <section class="mdx-hero">
+    <div class="md-grid">
+      <span class="hero-badge">
+        An end-to-end wholesale and retail solution for <span id="typewriter-text"></span>
+      </span>
+      <h1>How can we <span>help</span> you today?</h1>
+      <p class="hero-subtitle">Explore comprehensive guides, API references, and intuitive tutorials for nGenue's natural gas operations software solutions.</p>
+      
+      <div class="hero-links">
+        <span class="links-label">Popular:</span>
+        <a href="etrm/" class="hero-link-item">ETRM Setup</a>
+        <a href="ldcs/ldcs_overview/" class="hero-link-item">LDC Enrollment</a>
+        <a href="edi/" class="hero-link-item">EDI Transactions</a>
+        <a href="pricing/configure_pricing/" class="hero-link-item">Pricing Logic</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="category-section">
+    <div class="md-grid">
+      
+      <div class="category-header">
+        <h2>Browse by Category</h2>
+        <p>Find documentation for every aspect of your natural gas operations</p>
+        <!-- <a style="font-size: 18px;color: #667085;font-size: 23px !important;font-weight: 600;color: var(--md-default-fg-color);margin-bottom: -0.3rem;letter-spacing: -0.5px;"><span class="card-icon">🏢</span>LDC and Transaction Automation</a>
+      </div> -->
+    <div class="topic-grid">
+      <a href="etrm/" class="topic-card">
+        <div class="card-header">
+          <span class="card-icon">💰</span>
+          <h3>ETRM Management</h3>
+          <span class="badge-popular">Popular</span>
+        </div>
+        <p>Start here for a comprehensive guide managing trading, risk, capacity allocation, and load transportation logistics across your gas marketing network.</p>
+        <div class="card-tags">
+          <span class="tag tag-blue">Core Module</span>
+          <span class="tag tag-grey">Advanced</span>
+        </div>
+      </a>
+      
+      <a href="ldcs/ldcs_overview/" class="topic-card">
+        <div class="card-header">
+          <span class="card-icon">🏢</span>
+          <h3>LDC Management</h3>
+        </div>
+        <p>Master Local Distribution Company (LDC) operations including nominations, balancing, tariff management, and end-user enrollments.</p>
+        <div class="card-tags">
+          <span class="tag tag-green">Essential</span>
+          <span class="tag tag-yellow">Regulatory</span>
+        </div>
+      </a>
+
+      <a href="etrm/configure_counterparty_credit/" class="topic-card">
+        <div class="card-header">
+          <span class="card-icon">📋</span>
+          <h3>Credit & Contracts</h3>
+        </div>
+        <p>Streamline contract lifecycle management from negotiation to execution, including credit exposure tracking and terms optimization.</p>
+        <div class="card-tags">
+          <span class="tag tag-purple">Legal</span>
+          <span class="tag tag-yellow">Compliance</span>
+        </div>
+      </a>
+      
+      <a href="pricing/configure_pricing/" class="topic-card">
+        <div class="card-header">
+          <span class="card-icon">💰</span>
+          <h3>Billing & Pricing</h3>
+          <!-- <span class="badge-popular">Popular</span> -->
+        </div>
+        <p>Explore automated pricing strategies and market forecasting tools to optimize your gas marketing operations and maximize profitability.</p>
+        <div class="card-tags">
+          <span class="tag tag-blue">Analytics</span>
+          <span class="tag tag-purple">Strategy</span>
+        </div>
+      </a>
+
+      <a href="prospect_quote_engine/" class="topic-card">
+        <div class="card-header">
+          <span class="card-icon">📊</span>
+          <h3>Prospect Quote Engine</h3>
+        </div>
+        <p>Access our real-time prospect analysis, quote generation, and conversion metrics to drive data-informed sales decisions.</p>
+        <div class="card-tags">
+          <span class="tag tag-blue">Sales</span>
+          <span class="tag tag-green">Real-time</span>
+        </div>
+      </a>
+      
+      <a href="edi/" class="topic-card">
+        <div class="card-header">
+          <span class="card-icon">📈</span>
+          <h3>EDI & Reporting</h3>
+        </div>
+        <p>Secure access to automated reporting tools and Electronic Data Interchange (EDI) transaction tracking (810, 814, 997) to meet state regulatory requirements with audit trails.</p>
+        <div class="card-tags">
+          <span class="tag tag-yellow">FERC</span>
+          <span class="tag tag-yellow">Audit</span>
+          <span class="tag tag-green">Automated</span>
+        </div>
+      </a>
+      
+      <a href="prospect_quote_engine/mass_marketing/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">📣</span>
+            <h3>Mass Marketing</h3>
+          </div>
+          <p>Manage large-scale prospect campaigns and lead acquisition with confidence using our specialized tools, complete with step-by-step tutorials.</p>
+          <div class="card-tags"><span class="tag tag-blue">Marketing</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/quote_process/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">🔄</span>
+            <h3>Quote Lifecycle</h3>
+          </div>
+          <p>Generate, customize, and manage fully automated dynamic pricing agreements, from initial quotes to contract delivery.</p>
+          <div class="card-tags"><span class="tag tag-green">Workflow</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/lock_liquidation/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">🔒</span>
+            <h3>Price Locking</h3>
+          </div>
+          <p>Configure intuitive risk management software to stay ahead of the curve- from dynamic price agreements to unmediated liquidation.</p>
+          <div class="card-tags"><span class="tag tag-yellow">Hedge</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/reference/uom_conversion/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">📐</span>
+            <h3>UOM Conversion</h3>
+          </div>
+          <p>Manage Unit of Measurement (UOM) conversions across all your Local Distribution Companies (LDCs) with confidence.</p>
+          <div class="card-tags"><span class="tag tag-purple">Standard</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/reference/buyers_group/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">👥</span>
+            <h3>Buyer Groups</h3>
+          </div>
+          <p>Manage bulk quotes and commercial group portfolios with ease by following our step-by-step guide.</p>
+          <div class="card-tags"><span class="tag tag-blue">Group</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/reference/retail_price_review/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">🏷️</span>
+            <h3>Retail Pricing</h3>
+          </div>
+          <p>Review and update retail price points based on market trends.</p>
+          <div class="card-tags"><span class="tag tag-green">Pricing</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/reference/retail_cashout_definition/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">💸</span>
+            <h3>Cashout Definitions</h3>
+          </div>
+          <p>Become a master of retail cashout logic for operational settlements and more.</p>
+          <div class="card-tags"><span class="tag tag-yellow">Settlement</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/reference/sync_retail_contact_info/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">🔗</span>
+            <h3>Contact Sync</h3>
+          </div>
+          <p>Synchronize all your retail contacts across any external Customer Relationship Management (CRM) platforms through our fully customizable Prospect Quote Engine (PQE).</p>
+          <div class="card-tags"><span class="tag tag-purple">Sync</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/reference/pricing_adder_type/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">➕</span>
+            <h3>Adder Types</h3>
+          </div>
+          <p>Navigate fully integrated pricing adders with auditable precision using nGenue’s detailed tutorial as your guide.</p>
+          <div class="card-tags"><span class="tag tag-blue">Config</span></div>
+        </a>
+
+        <a href="prospect_quote_engine/reference/prospect_status/" class="topic-card">
+          <div class="card-header">
+            <span class="card-icon">🚦</span>
+            <h3>Prospect Tracking</h3>
+          </div>
+          <p>Create and track dynamic prospect charts using our highly intuitive Prospect Quote Engine (PQE).</p>
+          <div class="card-tags"><span class="tag tag-green">Sales</span></div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="advantage-section">
+    <div class="md-grid">
+      <h2 style="font-size: 2.2rem !important; font-weight: 800;">One Solution. Every Aspect.</h2>
+      <p style="font-size: 1rem !important; color: #667085; max-width: 700px; margin: 0 auto;">Replace fragmented spreadsheets with a unified source of truth.</p>
+      
+      <div class="advantage-row">
+        <div class="advantage-item">
+          <div style="font-size: 2rem;">🎯</div>
+          <h3>Operational Accuracy</h3>
+          <p>Eliminate manual data entry errors across trading, scheduling, and billing workflows.</p>
+        </div>
+        <div class="advantage-item">
+          <div style="font-size: 2rem;">⚡</div>
+          <h3>Real-Time Visibility</h3>
+          <p>Gain instant access to position, credit exposure, and imbalance status, all from one dashboard.</p>
+        </div>
+        <div class="advantage-item">
+          <div style="font-size: 2rem;">🛡️</div>
+          <h3>Regulatory Peace</h3>
+          <p>Native support for FERC and EDI standards ensuring constant compliance.</p>
+        </div>
+      </div>
+
+      <div class="advantage-row">
+        <div class="advantage-item">
+          <div style="font-size: 2rem;">🌐</div>
+          <h3>Multi-LDC Support</h3>
+          <p>Manage operations across multiple Local Distribution Companies with unified workflows.</p>
+        </div>
+        <div class="advantage-item">
+          <div style="font-size: 2rem;">🏢</div>
+          <h3>Enterprise Scale</h3>
+          <p>Designed for large-scale gas marketers with complex multi-regional operations.</p>
+        </div>
+        <div class="advantage-item">
+          <div style="font-size: 2rem;">🔍</div>
+          <h3>24/7 Monitoring</h3>
+          <p>Continuous system monitoring with alerts and notifications for critical operations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section class="testimonials-section">
+    <div class="md-grid">
+      <h2 style="font-size: 2.2rem !important;">What our customers say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-item">
+          <p>"nGenue does everything they said it would do and more. Smoothest transition ever."</p>
+          <span class="testimonial-author">Kelly Beaver</span>
+          <span class="testimonial-company">VP at UGI Energy Services</span>
+        </div>
+        <div class="testimonial-item">
+          <p>"The knowledge and expertise of the nGenue team will position us well for the future."</p>
+          <span class="testimonial-author">Adam Bell</span>
+          <span class="testimonial-company">Executive Director at Constellation</span>
+        </div>
+        <div class="testimonial-item">
+          <p>"Highly configurable technology designed specifically for the natural gas industry."</p>
+          <span class="testimonial-author">Derek Bailey</span>
+          <span class="testimonial-company">VP at Texican Natural Gas</span>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="action-section">
+    <div class="md-grid">
+      <div class="action-grid">
+        <div class="action-card">
+          <h3>Contact Support</h3>
+          <p>Need technical assistance? Our expert team is ready to help you resolve issues.</p>
+          <a href="mailto:support@ngenue.com" style="font-size: 0.8rem;border: 1px solid rgba(0, 194, 206, 0.3);border-color: #d1d5db; border-radius: 4px; padding: 4px 4px;" class="md-button">Get Help</a>
+        </div>
+        <div class="action-card">
+          <h3>See nGenue in Action</h3>
+          <p>Schedule a live personalized walkthrough of our end-to-end gas solution.</p>
+          <a href="https://ngenue.com/demo"; style="font-size: 0.8rem;border: 1px solid rgba(0, 194, 206, 0.3);border-color: #d1d5db; border-radius: 4px; padding: 4px 4px;" class="md-button md-button--primary">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const textElement = document.getElementById('typewriter-text');
+    const phrases = ['Natural Gas Marketers', 'Retail Suppliers', 'Wholesale Traders', 'LDC Operators'];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function type() {
+      const currentPhrase = phrases[phraseIndex];
+      if (isDeleting) {
+        textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        isDeleting = true;
+        typeSpeed = 2000; // Pause at end
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typeSpeed = 500;
+      }
+
+      setTimeout(type, typeSpeed);
+    }
+    document.addEventListener('DOMContentLoaded', type);
+  </script>
+
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+```

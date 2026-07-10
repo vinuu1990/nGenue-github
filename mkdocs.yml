@@ -1,0 +1,838 @@
+# Project info
+site_name: nGenue Documentation
+site_description: nGenue documentation portal
+site_author: Dipender Sharma
+site_url: https://documentation.ngenue.net/
+
+# # Repository
+# repo_name: ''
+# repo_url: ''
+# edit_uri: ''
+
+# Copyright
+copyright: Copyright &copy; 2026 nGenue. Your best choice for wholesale and retail natural gas operations.
+
+# Configuration
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/images/ngenue_favicon.svg
+  favicon: assets/images/ngenue_favicon.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # - media: "(prefers-color-scheme: light)"
+    - scheme: default
+      accent: deep purple
+      toggle:
+        icon: material/brightness-5
+        name: "Switch to dark mode"
+    # - media: "(prefers-color-scheme: dark)"
+    - scheme: slate
+      accent: amber
+      toggle:
+        icon: material/brightness-2
+        name: "Switch to light mode"
+  font:
+      text: Inter
+      code: Roboto Mono
+  features:
+    - navigation.path
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.top
+    - navigation.tracking
+    - navigation.tabs
+    # - navigation.tabs.sticky
+    - navigation.indexes
+    # - navigation.prune
+    - content.code.copy
+    - toc.follow
+    # - toc.integrate
+    - announce.dismiss
+    - content.tabs.link
+    # - content.tooltips
+    # - search.highlight
+    # - navigation.sections
+    - navigation.footer
+    # - content.action.edit
+    # - content.action.view
+    - content.code.annotate
+    - search.suggest
+    - header.autohide
+
+
+extra_css:
+  - assets/css/custom.css
+  - assets/css/puml.css
+extra_javascript:
+  - assets/js/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - assets/js/typewriter.js
+  - https://unpkg.com/typewriter-effect@latest/dist/core.js
+  - assets/js/removeCredits.js
+  - assets/js/extra.js
+
+extra:
+  version:
+    provider: mike
+    default: latest
+
+  author:
+    name: Dipender Sharma
+    email: dipender.sharma@ngenue.com
+
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ngenue
+    - icon: fontawesome/brands/youtube
+      link: https://youtube.com/c/ngenue
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/ngenue
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/company/ngenue
+  generator: false
+  status:
+    new: Recently added
+    update: Recently updated
+  homepage: https://ngenue.com
+  analytics:
+    provider: google
+    property: G-J5WQ8W2P6R
+    feedback:
+          title: Was this page helpful?
+          ratings:
+            - icon: material/thumb-up-outline
+              name: This page was helpful
+              data: 1
+              note: >-
+                Thanks for your feedback!
+            - icon: material/thumb-down-outline
+              name: This page could be improved
+              data: 0
+              note: >- 
+                Thanks for your feedback! Help us improve this page by
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSffAczVa5Q6C_YP9pabBqzj-qiQwYQOsYRibUgXnQwRl_yLGQ/viewform?usp=dialog" target="_blank" rel="noopener">filing an issue</a>.
+  consent:
+    title: Cookie consent
+    description: >- 
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+
+  # version:            // provide a version number for the documentation
+  #   provider: mike
+
+
+# Extensions
+markdown_extensions:
+  - admonition
+  - abbr
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  # - meta
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+        emoji_index: !!python/name:material.extensions.emoji.twemoji
+        emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.keys
+  - pymdownx.smartsymbols
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
+  - toc:
+      permalink: true
+  - tables
+
+plugins:
+  # - tags
+  - include-markdown
+  - glightbox:
+       touchNavigation: true
+       loop: false
+       effect: zoom
+       slide_effect: slide
+       width: 100%
+       height: auto
+       zoomable: true
+       draggable: false
+       skip_classes:
+         - custom-skip-class-name
+       auto_caption: false
+       caption_position: bottom
+       background: white
+       shadow: true
+       manual: false
+  - search
+  - plantuml:
+      puml_url: https://www.plantuml.com/plantuml
+
+  # - git-authors
+
+  # - git-committers:
+      # repository: sarahjones123/nGenue_docs
+      # branch: main
+      
+  # - git-revision-date-localized:
+      # enable_creation_date: true
+      
+
+# Navigation
+nav:
+  - Home: index.md
+
+  - Getting started:
+
+    # =========================================================
+    # OVERVIEW
+    # =========================================================
+    - About nGenue:
+        - About nGenue: introduction/index.md
+        - Integrate third-party apps with nGenue: system_configuration/integration_points.md
+
+
+    # =========================================================
+    # INSTALLATION
+    # =========================================================
+    - Installation guide:
+        - Installation overview: installation_guide/index.md
+        - System requirements: installation_guide/system_requirements.md
+        - Installation steps:
+            - Install Microsoft SQL Server: installation_guide/sql_server_installation.md
+            - Restore a database backup: installation_guide/restore_database.md
+            - Run nGenue application: installation_guide/run_ngenue_application.md
+            - SSRS configuration: installation_guide/post_installation/ssrs_configure.md
+            # - EDI configuration: installation_guide/post_installation/edi_configure.md
+
+
+    # =========================================================
+    # SYSTEM CONFIGURATION
+    # =========================================================
+    - System configuration:
+
+        # ---------------------------------------------
+        # Understand
+        # ---------------------------------------------
+        - Understand:
+            - Menu configuration: system_configuration/understand_menu_configurations.md
+            - Global setting: system_configuration/understand_global_settings.md
+            - Chart of accounts: system_configuration/understand_chart_of_accounts.md
+            - GL transactions: system_configuration/understand_gl_transactions.md
+            - Data imports: system_configuration/data_imports/understand_data_imports.md
+            - Security: system_configuration/security_group/understand.md
+
+        # ---------------------------------------------
+        # Configure
+        # ---------------------------------------------
+        - Configure:
+            - Menu configuration: system_configuration/configure_menu_configurations.md
+            - Global setting: system_configuration/configure_global_settings.md
+            - Chart of accounts: system_configuration/configure_chart_of_accounts.md
+            - GL transactions: system_configuration/configure_gl_transactions.md
+            - Data imports: system_configuration/data_imports/configure_data_imports.md
+
+            - Security:
+                - User type: system_configuration/security_group/user_types.md
+                - Security user configuration: system_configuration/security_group/security_user_configuration.md
+                - Security group configuration: system_configuration/security_group/security_group_configuration.md
+                - Assign users to security group: system_configuration/security_group/security_group_assign_users.md
+                - Assign permissions to security group: system_configuration/security_group/security_group_assign_permissions.md
+                - Form security configuration: system_configuration/security_group/form_security_configuration.md
+
+        # ---------------------------------------------
+        # Reference
+        # ---------------------------------------------
+        - Reference:
+            - SQL query access: system_configuration/reference/sql_query_access.md
+            - Collection agency: system_configuration/reference/collection_agency.md
+            - Contract status: system_configuration/reference/contract_status.md
+            - Contracting language: system_configuration/reference/contract_language.md
+            - Service job type: system_configuration/reference/service_job_type.md
+            - Department: system_configuration/reference/department.md
+            - Employee: system_configuration/reference/employee.md
+            - Alternate billing entity: system_configuration/reference/alternate_billing_entity.md
+            - Parent retail consultant: system_configuration/reference/parent_retail_consultant.md
+            - Time zones: system_configuration/reference/time_zones.md
+            - Contact roles type: system_configuration/reference/contacts_roles_type.md
+            - Task group: system_configuration/reference/task_group.md
+            - Sales campaign: system_configuration/reference/sales_campaign.md
+            - Sales contract type: system_configuration/reference/sales_contract_type.md
+            - Sales area: system_configuration/reference/sales_area.md
+            - Parent wholesale brokers: system_configuration/reference/parent_wholesale_brokers.md
+            - Wholesale brokers: system_configuration/reference/wholesale_brokers.md
+            - Active states/provinces: system_configuration/reference/active_state_province.md
+            - Manage layout configuration: system_configuration/reference/manage_layout_configuration.md
+            - Remit and wire instructions: system_configuration/reference/remit_wire_instructions.md
+            - Holiday and holiday sets: system_configuration/reference/holiday.md
+            - Billing item types: system_configuration/reference/billing_item_types.md
+            - Commodities: system_configuration/reference/commodities.md
+            - Zip code tax relationships: system_configuration/reference/zip_code_tax_relationships.md
+            - Supply WACOG pool: system_configuration/supply_wacog_pool.md
+
+
+    # =========================================================
+    # SUPPORTING SECTIONS
+    # =========================================================
+
+
+  - ETRM:
+    - Overview and process flow:
+      - ETRM home: etrm/index.md
+      - ETRM workflow: etrm/etrm_workflow.md
+      - Pipeline pricing workflow: pricing/pipeline_pricing_workflow.md
+      - Storage to storage charges: wholesale_scenarios/storage_to_storage_interconnect_with_storage_charges.md
+
+    # =========================================================
+    # 1️⃣ UNDERSTAND
+    # =========================================================
+    - Understand:
+
+        - Core foundation:
+            - Internal book structure: getting_started/inbook_structure.md
+            - Supply region: getting_started/supply_region.md
+            - Counterparty: getting_started/counterparty/counterparty.md
+            - Pipeline, zones, and location (PZL): getting_started/pipeline.md
+            - Counterparty contract: counterparty_contract/understand_counterparty_contract.md
+
+        - Deal management:
+            - Deal overview: deal_management/overview.md
+            # - Access deal screen: deal_management/navigate.md
+
+        - Operations:
+            - Pipeline scheduling: etrm/pipeline_scheduling.md
+            - Pipeline nomination: etrm/nominations/understand_nominations.md
+            - Settlements: etrm/settlements/understand_settlement.md
+            - Counterparty credit: etrm/counterparty_credit.md
+            - Pipeline storage: etrm/pipeline_storage.md
+            - Transport contract: getting_started/transport_contract.md
+            
+        - Pricing and valuation:
+            - Rates and tariff: getting_started/understand_rates_tariffs.md
+            - Physical pricing: pricing/pricing_overview.md
+            - Indices and curves: etrm/indices_and_curves.md
+            - Supply valuation pool: etrm/valuation_pools.md
+            - Inventory valuation: etrm/inventory_valuation.md
+            - MTM and price exposure: etrm/market_to_market.md
+
+
+
+    # =========================================================
+    # 2️⃣ CONFIGURE
+    # =========================================================
+    - Configure:
+
+        - Foundation setup:
+            - Configure book structure: getting_started/configure_book_structure.md
+            - Configure supply region: getting_started/configure_supply_region.md
+            - Configure counterparty: getting_started/counterparty/create_counterparty.md
+            - Configure transport contract: getting_started/configure_transport_contract.md
+
+        - Pipeline, zones, and location (PZL):
+            - Add PZL: getting_started/configure_pipeline.md
+            - Add pipeline storage: getting_started/configure_pipeline_storage_type.md
+
+        - Rates and pricing:
+            - Configure rates and tariff: getting_started/configure_rates_tariffs.md
+            - Configure pricing: pricing/configure_pricing.md
+            - Configure indices and curves: etrm/configure_indices_and_curves.md
+            - Configure valuation pools: etrm/configure_valuation_pools.md
+            - Configure inventory valuation: etrm/configure_inventory_valuation.md
+
+        - Deal management:
+            - Create deals:
+                # - deal_management/types_of_deal/create_deal.md
+                - Physical deal: deal_management/types_of_deal/physical_deal.md
+                - Physical retail deal: deal_management/types_of_deal/physical_retail_deal.md
+                - Swap deal: deal_management/types_of_deal/swap_deal.md
+                - Future deal: deal_management/types_of_deal/future_deal.md
+                - Physical wellhead deal: deal_management/types_of_deal/physical_wellhead_deal.md
+                - Physical NG option deal: deal_management/types_of_deal/physical_ng_option_deal.md
+                - Production deal: deal_management/types_of_deal/production_deal.md
+                - Cash deal: deal_management/types_of_deal/cash_deal.md
+
+            - Deal actions:
+                - Copy deal: deal_management/copy_deal.md
+                - Quick deal setup: deal_management/quick_deal.md
+                - Allocate child deal: deal_management/child_deal.md
+                - Evergreen deal: deal_management/evergreen_deal.md
+                - Swap deal blotter: deal_management/swap_deal_blotter.md
+                - Future deal blotter: deal_management/future_deal_blotter.md
+                - Physical deal blotter: deal_management/physical_deal_blotter.md
+                - Transportation capacity planning: deal_management/transportation_capacity_planning.md
+                - Deal activity logs: deal_management/deal_activity_log.md
+
+        - Scheduling and nominations:
+            - Configure pipeline scheduling: etrm/configure_pipeline_scheduling.md
+            - Generate daily nominations: etrm/nominations/generate_daily_nominations.md
+            - Add/edit nominations: etrm/nominations/add_edit_nominations.md
+            - Lock nominations: etrm/nominations/lock_nomination.md
+            - Nomination actualization: etrm/nominations/nomination_actualization.md
+            - Review nominations: etrm/nominations/review_nominations.md
+            - Nomination listing: etrm/nomination_listing.md
+            - Review imbalances:
+                - Daily imbalance: etrm/nominations/review_daily_imbalances.md
+                - Location imbalance: etrm/nominations/review_location_imbalances.md
+            - Review storage balance: etrm/nominations/nomination_and_storage_balance_review.md
+            - Pipeline contract: etrm/pipeline_contracts.md
+            - Pipeline release contract: etrm/pipeline_release_contract.md
+            - Path definitions: etrm/pipeline_path_definitions.md
+            - MDQ analysis: etrm/pipeline_mdq_analysis.md
+            - Storage position: etrm/pipeline_storage_position.md
+            - Path summary: etrm/pipeline_path_summary.md
+            - Pipeline charges: etrm/pipeline_charge_review.md
+            - Pipeline cashouts: etrm/pipeline_cashouts.md
+            - Physical position projections: etrm/physical_position_projections.md
+            - Gas accrual: etrm/gas_accrual.md
+            - Rate audit logs: etrm/rate_audit_logs.md
+            - View unassigned nominations: user_tools/test_assigned_nominations.md
+
+        - Settlements:
+            - Configure settlement type: etrm/settlements/settlement_item_type.md
+            - Configure settlement status: etrm/settlements/settlement_status_definition.md
+            - Configure wholesale settlement: etrm/settlements/wholesale_settlement.md
+            - Review settlements: etrm/settlements/settlement_review.md
+            - Review settlement details: user_tools/settlement_detail.md
+
+        - Risk and exposure:
+            - Configure MTM: etrm/configure_mark_to_market.md
+            - Review price exposure: etrm/review_price_exposure.md
+            - Review profit and loss: etrm/review_profit_loss.md
+            - Review total entitlements balance: etrm/review_total_entitlements_bal.md
+
+        - Counterparty credit:
+            - Add counterparty credit: etrm/configure_counterparty_credit.md
+            - Add limit type: etrm/configure_limit_type.md
+            - Add limit sub group: etrm/configure_limit_sub_group.md
+
+        - Counterparty contract:
+            - Configure counterparty contract: counterparty_contract/configure_counterparty_contract.md
+
+
+    # =========================================================
+    # 3️⃣ REFERENCE
+    # =========================================================
+    - Reference:
+
+        - Review and analytics:
+            - Index and curve values: etrm/index_curve_values.md
+            - Review pipeline storage activity: getting_started/pipeline_storage/pipeline_storage_overview.md
+            - Pipeline storage manager: getting_started/pipeline_storage/pipeline_storage_manager.md
+  - Retail:
+
+    # =========================================================
+    # OVERVIEW
+    # =========================================================
+    - Overview and process flow:
+        - Retail home: retail_market/index.md
+        - Retail workflow: retail_market/retail_workflow.md
+        - Billing workflow: retail_market/billing_workflow.md
+
+
+    # =========================================================
+    # 1️⃣ UNDERSTAND
+    # =========================================================
+    - Understand:
+
+        - Retail foundation:
+            - Local Distribution Company (LDC): ldcs/ldcs_overview.md
+            - LDC rate rider or class: ldcs/ldcs_rider/understand_ldcs_riders.md
+            - LDC pool: ldcs/pool_management/understand_pool_management.md
+            - LDC forecast: ldcs/ldcs_forecast/understand_ldcs_forecast.md
+            - End users: getting_started/end_users/overview.md
+            - Facility: facility_management/overview.md
+            - Marketer: marketer/understand.md
+            - Supply management: supply_management/understand.md
+
+        - Retail pricing and quoting (PQE):
+            - Prospect quote engine overview: prospect_quote_engine/index.md
+            - PQE workflow: prospect_quote_engine/pqe_workflow.md
+            - PQE prerequisite configuration: prospect_quote_engine/configuration_requirements.md
+
+        - Retail billing and settlements:
+            - Billing generation: data_management/billing_generation/understand_billing_generation.md
+            - Invoice generation: data_management/invoice_generation/understand_invoice_generation.md
+            - Print invoice: data_management/print_invoice/understand_print_invoice.md
+            - Cash receipts: data_management/cash_receipts/cash_receipts_understand.md
+            - Budget billing: data_management/budget_billing/understand_budget_billing.md
+            - LDC bill ready projections: data_management/ldc_bill_ready/understand_ldc_bill_ready_projection.md
+            - Miscellaneous daily charges: data_management/miscellaneous_daily_charges/understand_miscellaneous_daily_charges.md
+            - Cashouts: data_management/cashouts/understand_cashouts.md
+            - Prior period adjustment: data_management/prior_period_adjustment/understand_prior_period_adjustment.md
+
+        - Retail valuation and accounting:
+            - Open position valuation: system_configuration/open_position_valuation.md
+            - Sales tax review: system_configuration/sales_tax_review.md
+            - Journal entry list: system_configuration/journal_entry_list.md
+
+        - Volume and consumption analysis:
+            - Volume management: volume_management/understand_volume_management.md
+
+
+    # =========================================================
+    # 2️⃣ CONFIGURE
+    # =========================================================
+    - Configure:
+
+        # ---------------------------------------------
+        # LDC configuration
+        # ---------------------------------------------
+        - LDC configuration:
+            # - Navigate: ldcs/ldcs_navigate.md
+            - Add LDC record: ldcs/ldcs_configure.md
+            - Add LDC rate riders: ldcs/ldcs_rider/configure_ldcs_riders.md
+            - LDC charge definition: ldcs/charge_definition.md
+            - LDC meter types: ldcs/ldc_meter_types.md
+            - LDC daily quantity types: ldcs/daily_quantity_types.md
+            - LDC storage types: ldcs/ldc_storage.md
+            - Sales tax definition: ldcs/ldc_sales_tax_definition.md
+            - Storage target category: ldcs/storage_target_category.md
+            - Critical day setup: ldcs/critical_day_setup.md
+            - Critical day configuration: ldcs/critical_day.md
+            - Populate fuel loss rates: ldcs/populate_fuel_loss_rates.md
+            - Monthly initialization process: ldcs/monthly_initialization_process.md
+            - Storage rate targets: ldcs/storage_rate_targets.md
+            - Storage contract daily activity: ldcs/storage_contract_daily_activity.md
+            - Pipeline nomination planning: ldcs/pipeline_nomination_planning.md
+
+        # ---------------------------------------------
+        # LDC pool configuration
+        # ---------------------------------------------
+        - LDC pool management:
+            - Add LDC pool: ldcs/pool_management/configure_pool_management.md
+            - Daily pool management: ldcs/pool_management/daily_pool_management.md
+            - Daily pool point allocation: ldcs/pool_management/daily_pool_point_allocation.md
+            - Prorate volumes to pool members: ldcs/pool_management/prorate_volumes_to_pool_members.md
+            - LDC pool balance statement: ldcs/pool_management/ldc_pool_balancing_statement.md
+
+        # ---------------------------------------------
+        # Forecast configuration
+        # ---------------------------------------------
+        - Forecast configuration:
+            - Generate LDC pool forecast: ldcs/pool_management/generate_ldc_pool_forecast.md
+            - Forecast review: ldcs/ldcs_forecast/forecast_review.md
+
+        # ---------------------------------------------
+        # End user management
+        # ---------------------------------------------
+        - End user management:
+            - Create end user: getting_started/end_users/create_end_user.md
+            # - Navigate end user screen: getting_started/end_users/navigate.md
+            - Create end user wizard: getting_started/end_users/new_customer_wizard.md
+            - Add address to end user or facility: getting_started/end_users/add_address.md
+            - Add sales contract: getting_started/end_users/add_sales_contract.md
+            - Add price agreement: getting_started/end_users/add_price_agreement.md
+            - Transfer end user to new rate class: getting_started/end_users/transfer_enduser_to_rate_class.md
+            - Terminate end user: getting_started/end_users/terminate_enduser.md
+
+        # ---------------------------------------------
+        # PQE configuration
+        # ---------------------------------------------
+        - Prospect quote engine (PQE):
+            - Configure LDC pricing product: prospect_quote_engine/ldc_pricing_product_configuration.md
+            - Configure LDC pricing method: prospect_quote_engine/price_method_configuration.md
+            - Mass marketing: prospect_quote_engine/mass_marketing.md
+            - Create prospect: prospect_quote_engine/prospect_creation.md
+            - Process quote: prospect_quote_engine/quote_process.md
+            - Convert prospect to end user: prospect_quote_engine/convert_to_end_user.md
+            - Price lock and liquidation configuration: prospect_quote_engine/lock_liquidation.md
+            - Billing configuration: prospect_quote_engine/billing_configuration.md
+
+        # ---------------------------------------------
+        # Billing and invoicing
+        # ---------------------------------------------
+        - Billing processing:
+            - Create estimated cycle reads: data_management/billing_generation/create_estimated_cycle_reads.md
+            - Setup finance charge type: data_management/billing_generation/finance_charge_type.md
+            - Generate bill: data_management/billing_generation/configure_billing_generation.md
+            - View used commodity prices: data_management/billing_generation/view_used_commodity_prices.md
+            - Configure budget billing: data_management/budget_billing/configure_budget_billing.md
+            - Calculate cashouts: data_management/cashouts/calculate_cashouts.md
+            - Configure prior period adjustment: data_management/prior_period_adjustment/configure_prior_period_adjustment.md
+
+        - Invoice processing:
+            - Review invoice batch details: data_management/invoice_generation/review_invoice_batch.md
+            - Configure invoice for generation: data_management/print_invoice/configure_print_invoice.md
+            - Generate invoice: data_management/invoice_generation/configure_invoice_generation.md
+            - Retail invoice approval: data_management/invoice_generation/retail_invoice_approval.md
+
+        - Cash receipt processing:
+            - Generate cash receipt batch: data_management/cash_receipts/generate_cash_receipt_batch.md
+            - Import LDC bill payments: data_management/cash_receipts/import_ldc_bill_payments.md
+            - Reconcile LDC bill payments: data_management/cash_receipts/reconcile_ldc_bill_payments.md
+            - A/R cleanup utility: data_management/cash_receipts/ar_cleanup_utility.md
+            - Print cash receipt detail: data_management/cash_receipts/cash_receipt_detail.md
+            - Print collections report: data_management/cash_receipts/print_collections_report.md
+            - Print aging summary: data_management/cash_receipts/print_aging_summary.md
+            - Print aging detail: data_management/cash_receipts/print_aging_detail.md
+            - Print unapplied receipts: data_management/cash_receipts/print_unapplied_receipts.md
+            - Print A/R open and closing balances: data_management/cash_receipts/print_ar_open_close_bal.md
+            - Configure LDC bill ready projections: data_management/ldc_bill_ready/configure_ldc_bill_ready_projection.md
+            - Configure miscellaneous daily charges: data_management/miscellaneous_daily_charges/configure_miscellaneous_daily_charges.md
+
+        - Volume management:
+            - Review daily cycle read averages: volume_management/daily_cycle_read_averages.md
+            - Calculate load profile: volume_management/calculate_load_profile.md
+            - Facility daily volume analysis: volume_management/facility_daily_volume_analysis.md
+            - Average weather history: volume_management/average_weather_history.md
+            - Actual weather history: volume_management/actual_weather_history.md
+            - Manual input meter reads: volume_management/manual_input_meter_reads.md
+            - End user daily metered volume: volume_management/enduser_daily_metered_volume.md
+            - Weather zone: volume_management/weather_zone.md
+            - Print retail volume summary report: volume_management/print_retail_volume.md
+            - View volume overview: volume_management/view_volume_overview.md
+            - Sample cashout calculations: volume_management/sample_cashout_calculations.md
+            - Review end user forecast: volume_management/end_user_forecast.md
+            - View facility load profile: volume_management/facility_load_profile.md
+            - LDC invoice configuration: volume_management/ldc_invoice.md
+            - Adjusting balance manually: volume_management/manual_balance_adjustment.md
+            # - View monthly/cycle meter read history: volume_management/meter_read_history.md  // this needs rework
+            - Override storage target: volume_management/override_storage_target.md
+            - Recalculate usage forecast: volume_management/recalculate_usage_forecast.md
+
+        - Supply management:
+            - Calculate monthly WACOG pool costs: supply_management/calculate_monthly_wacog_pool_costs.md
+            - WACOG pool expense: supply_management/wacog_pool_expense.md
+            - Review LDC pool forecast: supply_management/ldc_pool_forecast.md
+            - Review end user monthly delivery summary: supply_management/end_user_monthly_delivery_sum.md
+            - View production volumes: supply_management/production_volumes.md
+            - Retail demand pool: supply_management/retail_demand_pool.md
+            - Mapping supply retail demand pool: supply_management/supply_retail_demand_pool_mapping.md
+            - Manage retail demand pool: supply_management/retail_demand_pool_manager.md
+            - Supply aggregation level: supply_management/supply_aggregation_level.md
+            - Review back to back pricing and supply: supply_management/review_back_to_back_pricing_and_supply.md
+
+
+    # =========================================================
+    # 3️⃣ REFERENCE
+    # =========================================================
+    - Reference:
+
+        - LDC reference:
+            - LDC representative: ldcs/ldc_representative.md
+            - Pipelines servicing LDC: ldcs/view_pipelines_servicing_ldc.md
+            - LDC end users: ldcs/view_endusers_for_ldc.md
+            - LDC rate values: ldcs/ldc_rate_value.md
+            - LDC charges summary report: ldcs/ldc_charges.md
+            - Analyze sales activity: ldcs/analyze_sales_activity.md
+            - Add LDC as a new counterparty: ldcs/add_ldc_as_counterparty.md
+            - Review sales tax: system_configuration/config_sales_tax.md
+            - Configure journal entry list: system_configuration/configure_journal_entry_list.md
+            - Configure open position valuation: system_configuration/configure_opv.md
+            - Declare critical days: user_tools/declare_critical_days.md
+            - Manage email distribution requests: user_tools/manage_email_distribution_request.md
+            - Manage retail contacts: user_tools/retail_contacts_home.md
+            - Miscellaneous contact list: user_tools/misc_contacts_list.md
+
+        - End user reference:
+            - End user master data: getting_started/end_users/enduser_master_data.md
+            - Delete end user or facility: user_tools/delete_enduser_facility.md
+            - End user review list: getting_started/end_users/end_user_review_list.md
+            - Sales contract review: getting_started/end_users/review_sales_contracts.md
+            - Period usage history: getting_started/end_users/period_usage_history.md
+            # - View market tier and cost associations: getting_started/end_users/manage_market_and_supply_links.md
+            - Add parent customer to end user: getting_started/end_users/add_parent_customer.md
+            - Calculate commissions: getting_started/end_users/calculate_commissions.md
+            - Create a sales commission: getting_started/end_users/create_sales_commission.md
+            - Create a task related to end user: getting_started/end_users/create_task_enduser.md
+            - Daily price agreement: getting_started/end_users/daily_price_agreement.md
+            - Add daily volumes to end user: getting_started/end_users/daily_volumes.md
+            - End user document distribution: getting_started/end_users/end_user_document_distribution.md
+            - Master price agreement: getting_started/end_users/master_price_agreement.md
+            - Add MDQ values to end user: getting_started/end_users/mdq_values.md
+            - Review commission setup: getting_started/end_users/review_commission_setup.md
+            - Update facility status: getting_started/end_users/update_facility_status.md
+            - View and manage commission details: getting_started/end_users/view_manage_commission_details.md
+
+        - Facility reference:
+            - Add a facility to end user: facility_management/add_facility.md
+            - Validate a facility: facility_management/validate_facility.md
+            - Transfer facility to another end user: facility_management/transfer_facility.md
+            - Transfer facility to new pool: facility_management/transfer_facility_to_new_pool.md
+            - Cancel a facility: facility_management/cancel_facility.md
+            - Facility list: getting_started/end_users/viewing_facility_list.md
+            - Add MDQ values to facility: facility_management/add_mdq_values_to_facility.md
+            - Facility document distribution: facility_management/facility_document_distribution.md
+
+        - Marketer reference:
+            - Add marketer record: marketer/marketer.md
+            - View daily usage and receipts: marketer/usage_and_receipts.md
+            - View receipt by location: marketer/receipt_by_location.md
+
+        - PQE reference:
+            - Sync retail contact details to prospect: prospect_quote_engine/reference/sync_retail_contact_info.md
+            - Manage bulk quotes for prospects: prospect_quote_engine/reference/buyers_group.md
+            - UOM conversion: prospect_quote_engine/reference/uom_conversion.md
+            - Extend quote term request: prospect_quote_engine/reference/quote_extension.md
+            - Prospect status: prospect_quote_engine/reference/prospect_status.md
+            - Price method reference: prospect_quote_engine/reference/price_method.md
+            - Rollover pricing product: prospect_quote_engine/reference/rollover_pricing_agreement.md
+            - Review retail price: prospect_quote_engine/reference/retail_price_review.md
+            - Retail cashout definition: prospect_quote_engine/reference/retail_cashout_definition.md
+            - Pricing adder type: prospect_quote_engine/reference/pricing_adder_type.md
+
+        - Retail reports:
+            - Reports overview: reports/understand.md
+            - Billing detail activity report: reports/billing_detail_activity.md
+            - Supply position report: reports/print_supply_position.md
+            - Invoice details report: reports/print_invoice_details.md
+            - Supply WACOG pool summary report: reports/print_supply_WACOG_pool_summary.md
+            - Retail price confirmation (Single month) report: reports/print_retail_price_confirmation_single_month.md
+            - Retail price confirmation (Multi-month) report: reports/print_retail_price_confirmation_multi_month.md
+            - Commissions report: reports/print_commissions.md
+            - End user list report: reports/print_end_user_list.md
+            - Nomination details report: reports/print_nomination_details.md
+            - Sales contract list report: reports/print_sales_contract_list.md
+            - Statement report: reports/print_statement.md
+            - Index history report: reports/print_index_history.md
+            - Daily facility volumes report: reports/print_daily_facility_volumes.md
+            - End user daily report: reports/print_end_user_daily.md
+            - Event history report: reports/print_event_history.md
+            - Facility volumes wide version report: reports/print_facility_volumes_wide_version.md
+            - Monthly GL entries report: reports/print_monthly_gl_entries.md
+            - Basis deal summary report: reports/print_basis_deal_summary.md
+            - Missing cycle reads report: reports/print_missing_cycle_reads.md
+            - LDC storage report: reports/print_ldc_storage.md
+            - Nomination to fixed price compare report: reports/print_nomination_to_fixed_price_compare.md
+            - Delivery comparisons report: reports/print_delivery_comparisons.md
+            - Missing LDC invoice report: reports/print_missing_ldc_invoice.md
+            - LDC Nomination report: reports/print_ldc_nomination.md
+            - Schedule invoices for email report: reports/print_schedule_invoices_for_email.md
+            - Supply invoices report: reports/print_supply_invoices.md
+            - Supplier delivery report: reports/print_supplier_delivery.md
+            - Supply invoice summary report: reports/print_supply_invoice_summary.md
+            - Weather history report: reports/print_weather_history.md
+            - Budget billing statement report: reports/print_budget_billing_statement.md
+            - Physical deal confirmation report: reports/physical_deal_confirmation_report.md
+            - Unbilled volume reports: reports/print_unbilled_volume.md
+            - Supply trader activity report: reports/supply_trader_activity_report.md
+            - Purchase cost summary report: reports/purchase_cost_summary.md
+            - LDC bill ready reconciliation report: reports/ldc_bill_ready_reconciliation.md
+            - Supply deal transactions report: reports/print_supply_deal_transactions.md
+            - Sales taxes report: reports/print_sales_taxes.md
+            - Unbill reads: reports/unbill_reads.md
+  
+  - EDI:
+
+    # =========================================================
+    # OVERVIEW
+    # =========================================================
+    - Overview and supported EDI transactions:
+        - EDI home: edi/index.md
+        - Key EDI transactions supported: edi/edi_transaction_supported.md
+        - EDI messages formats and protocol: edi/edi_formats_protocols.md
+
+
+    # =========================================================
+    # 1️⃣ UNDERSTAND
+    # =========================================================
+    - Understand:
+
+        - Customer lifecycle transactions (814):
+            - Enrollment transactions: edi/edi_transactions/edi_814/enrollment/understand_enrollment.md
+            - Change transactions: edi/edi_transactions/edi_814/change/understand_change.md
+            - Drop transactions: edi/edi_transactions/edi_814/drop/understand.md
+            - Reinstatement transactions: edi/edi_transactions/edi_814/reinstatement/understand_reinstatement.md
+            - Advance notification drop: edi/edi_transactions/edi_814/advance_drop/edi_advance_notification_drop.md
+
+        - Billing and financial transactions:
+            - Invoice transactions (810): edi/edi_transactions/edi_810/edi_invoice_810.md
+            - Payment transactions (820): edi/edi_transactions/edi_820/payment_820/understand_payment.md
+            - Write-off transactions (248): edi/edi_transactions/edi_248/edi_writeoff_248_transaction.md
+
+        - Usage and consumption transactions:
+            - Monthly usage (867): edi/edi_transactions/edi_867/monthly_867/mu_transactions.md
+            - Historical usage (867): edi/edi_transactions/edi_867/historical_usage_867/hu_transactions.md
+
+        - System acknowledgements:
+            - Acknowledgement transactions (997): edi/edi_transactions/edi_997/acknowledgment_997.md
+
+
+    # =========================================================
+    # 2️⃣ CONFIGURE
+    # =========================================================
+    - Configure:
+
+        - Enrollment configuration (814):
+            - Configure enrollment: edi/edi_transactions/edi_814/enrollment/configure.md
+
+        - Change configuration (814):
+            - Configure bill type: edi/edi_transactions/edi_814/change/change_bill_type.md
+            - Configure rate code: edi/edi_transactions/edi_814/change/change_rate_code.md
+            - Configure commodity price: edi/edi_transactions/edi_814/change/change_commodity_price.md
+            - Configure customer tax rate: edi/edi_transactions/edi_814/change/change_customer_tax_rate.md
+            - Configure account number: edi/edi_transactions/edi_814/change/change_account_number.md
+            - Post change request configuration: edi/edi_transactions/edi_814/change/outbound_and_inbound.md
+
+        - Drop configuration (814):
+            - Configure drop: edi/edi_transactions/edi_814/drop/configure.md
+
+        - Reinstatement configuration (814):
+            - Configure reinstatement: edi/edi_transactions/edi_814/reinstatement/configure_reinstatement.md
+
+        - Historical usage configuration (867):
+            - Request historical usage transaction: edi/edi_transactions/edi_867/historical_usage_867/request_hu_transactions.md
+
+
+    # =========================================================
+    # 3️⃣ REFERENCE
+    # =========================================================
+    - Reference:
+
+        - EDI operations and monitoring:
+            - EDI integration dashboard: edi/reference/edi_integration_dashboard.md
+            - EDI session history: edi/reference/edi_session_history.md
+
+        - Data exchange:
+            - EDI exports: edi/reference/edi_export.md
+            - EDI imports: edi/reference/edi_import.md
+            - Meter read import wizard: edi/reference/meter_read_import_wizard.md
+
+        - Error handling:
+            - EDI transactions error handling: edi/reference/troubleshooting.md
+
+        - Business utilities:
+            - EDI enrollment calendar: edi/reference/edi_enrollment_calendar.md
+            - Deal review lock configuration: edi/reference/deal_review_lock_configuration.md
+            - Bill messages: edi/reference/bill_messages.md
+
+    
+  - FAQs:
+    - faqs/index.md
+    - Deal Management FAQs: faqs/deal_management.md
+    - PZL FAQs: faqs/pipeline_operations.md
+
+  - User scenarios:
+      - Wholesale scenarios: 
+          - Buy and sell deal with fuel loss: user_scenario/wholesale/buy_sell_with_fuel_loss.md
+          - Buy and sell deal with complex pricing: user_scenario/wholesale/buy_sell_with_complex_pricing.md
+          - Buy and sell with index pricing and pipeline charges: user_scenario/wholesale/buy_sell_with_index_pricing_and_pipeline_charges.md
+        #   - Buy and sell with fixed pricing: wholesale_scenarios/buy_sell_with_fixed_price.md
+      - Retail scenarios:
+          - End user billing generation and invoice regeneration: user_scenario/retail/end_user_daily_customer_billing_process.md
+          - Monthly end user billing: user_scenario/retail/end_user_monthly_billing.md
+
+  - Glossary:
+      - Glossary: glossary/index.md
+

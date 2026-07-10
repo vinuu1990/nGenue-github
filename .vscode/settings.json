@@ -1,0 +1,16 @@
+{
+    "cSpell.words": [
+        "autonom",
+        "cashouts",
+        "counterparties",
+        "counterparty",
+        "ETRM",
+        "Genue",
+        "plantuml",
+        "uncollectible",
+        "WACOG"
+    ],
+    "markdown.validate.enabled": true,
+    "files.autoSave": "onFocusChange",
+    "editor.wordWrap": "on"
+}

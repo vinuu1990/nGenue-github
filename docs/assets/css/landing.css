@@ -1,0 +1,206 @@
+/* Brand */
+:root {
+    --primary: #99BEff;
+    --secondary: #E7282B;
+    --light-bg: #ffffff;
+    --dark-bg: #121212;
+    --text-dark: #333;
+    --text-light: #eee;
+  }
+  
+  /* Reset */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+  body.dark {
+    background: var(--dark-bg);
+    color: var(--text-light);
+  }
+  a { text-decoration: none; color: inherit; }
+  
+  /* Header */
+  .header {
+    background: var(--primary);
+    color: #fff;
+  }
+  .header-content {
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { height: 40px; }
+  .nav a { margin: 0 1rem; font-weight: 500; color: #fff; }
+  .theme-toggle {
+    background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #fff;
+  }
+  
+  /* Hero */
+  .hero {
+    text-align: left; /* left aligned */
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, var(--primary));
+    color: #fff;
+  }
+  .hero-content {
+    max-width: 860px;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+  }
+  .hero-buttons .btn {
+    padding: 0.9rem 1.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    margin: 0 0.5rem;
+    display: inline-block;
+  }
+  .btn.primary { background: #fff; color: var(--primary); }
+  .btn.secondary { background: var(--secondary); color: #fff; }
+  
+  /* Sections */
+  section { padding: 1.5rem 1rem; }
+  h2 { text-align: center; margin-bottom: 2.5rem; color: var(--primary); }
+  
+  /* Grids */
+  .grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid.four { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  
+  /* Cards */
+  .card {
+    background: #fafafa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  .card h3 { margin-top: 0; color: var(--primary); }
+  .card p { font-size: 0.95rem; }
+  
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .tag.core { background: var(--primary); color: #fff; }
+  .tag.advanced { background: var(--secondary); color: #fff; }
+  .tag.quick { background: #666; color: #fff; }
+  .tag.reference { background: #999; color: #fff; }
+  
+  /* Popular badge */
+  .card.popular::after {
+    content: "Popular";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--secondary);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  
+  /* Testimonials */
+  .testimonials { background: #f9f9f9; border-radius: 8px; }
+  .testimonials blockquote {
+    font-style: italic;
+    padding: 1rem;
+    border-left: 4px solid var(--primary);
+    margin: 1rem;
+    /* background: var(--text-light); */
+  }
+  body.dark .card { background: #1e1e1e; border: 1px solid #333; }
+  body.dark .testimonials { background: #1a1a1a; }
+  
+  /* Footer */
+  .footer { background: var(--primary); color: #fff; padding: 2rem 1rem; }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+  .footer h4 { margin-bottom: 0.5rem; }
+  .footer ul { list-style: none; padding: 0; }
+  .footer ul li { margin: 0.4rem 0; }
+  .footer-note { text-align: center; margin-top: 2rem; font-size: 0.9rem; }
+
+/* Why nGenue - Sarah style */
+.why .card {
+    text-align: center;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  .why .card:hover { transform: translateY(-5px); }
+  .why .icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--secondary);
+  }
+
+  /* Events section */
+.events {
+    /* background: linear-gradient(120deg, #f8faff, #fff); */
+    text-align: center;
+    padding: 4rem 2rem;
+    border-radius: 12px;
+  }
+  .events h2 { font-size: 2rem; margin-bottom: 1rem; }
+  .events .btn.glow {
+    box-shadow: 0 0 12px rgba(230,38,43,0.6);
+    transition: box-shadow 0.3s;
+  }
+  .events .btn.glow:hover {
+    box-shadow: 0 0 20px rgba(230,38,43,0.9);
+  }
+
+  /* Animations */
+.fade-in {
+    opacity: 1;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .card:hover { transform: translateY(-8px); }
+  
+  /* Typewriter effect */
+  #typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #fff;
+    animation: typing 3s steps(30, end), blink 0.75s step-end infinite;
+  }
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+  @keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: white }
+  }
+  
